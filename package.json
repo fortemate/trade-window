@@ -1,0 +1,35 @@
+{
+  "name": "@fortemate/trade-window",
+  "version": "0.1.0",
+  "private": true,
+  "description": "A one-button reaction game with ten shrinking windows, an offline arcade course and optional local match replay.",
+  "license": "AGPL-3.0-only",
+  "author": {
+    "name": "Fortemate",
+    "url": "https://fortemate.com"
+  },
+  "contributors": [
+    {
+      "name": "Jegors Čemisovs",
+      "url": "https://github.com/rabestro"
+    }
+  ],
+  "homepage": "https://github.com/fortemate/trade-window#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/fortemate/trade-window.git"
+  },
+  "bugs": {
+    "url": "https://github.com/fortemate/trade-window/issues"
+  },
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "build": "node tools/build.mjs",
+    "start": "node tools/serve.mjs",
+    "play:grid": "node tools/serve.mjs --grid",
+    "test": "node --test tests/*.test.mjs",
+    "check": "npm test && npm run build"
+  }
+}

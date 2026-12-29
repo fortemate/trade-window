@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="theme-color" content="#061631" />
+    <title>Trade Window · Fortemate Arcade</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath fill='%23051632' d='M0 0h64v64H0z'/%3E%3Cpath fill='%23ffb331' d='M12 9h48L48 23H6zm-5 20h36L13 57z'/%3E%3C/svg%3E"
+    />
+    <!-- ARCADE_STYLE -->
+  </head>
+  <body data-phase="home">
+    <svg style="position: absolute; width: 0; height: 0" aria-hidden="true">
+      <defs>
+        <symbol id="logo" viewBox="0 0 46 36">
+          <path fill="currentColor" d="M1 1h44L34 11H7zm8 14h22L15 34zM28 25l11-11h6L26 33l-4-4z" />
+        </symbol>
+        <symbol id="vol" viewBox="0 0 24 24">
+          <path d="M3 9h4l5-4v14l-5-4H3zM16 8q4 4 0 8M19 5q7 7 0 14" />
+        </symbol>
+        <symbol id="mute" viewBox="0 0 24 24">
+          <path d="M3 9h4l5-4v14l-5-4H3zM16 9l6 6m0-6-6 6" />
+        </symbol>
+        <symbol id="expand" viewBox="0 0 24 24">
+          <path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6" />
+        </symbol>
+        <symbol id="close" viewBox="0 0 24 24"><path d="M5 5l14 14m0-14L5 19" /></symbol>
+        <symbol id="pause" viewBox="0 0 24 24">
+          <path stroke-width="4" d="M8 4v16M16 4v16" />
+        </symbol>
+        <symbol id="cup" viewBox="0 0 24 24">
+          <path d="M6 3h12v6a6 6 0 0 1-12 0zM12 15v5M7 21h10M6 5H2q0 7 5 7m11-7h4q0 7-5 7" />
+        </symbol>
+        <symbol id="arrow" viewBox="0 0 38 22">
+          <path fill="currentColor" d="M0 1h8l10 10L8 21H0l10-10zm14 0h8l10 10-10 10h-8l10-10z" />
+        </symbol>
+      </defs>
+    </svg>
+    <div id="sky"></div>
+    <div id="shade"></div>
+    <canvas aria-hidden="true"></canvas>
+    <main id="stage">
+      <header>
+        <div class="brand">
+          <svg><use href="#logo" /></svg>FORTEMATE
+        </div>
+        <nav>
+          <button class="tool" aria-label="Local high scores" id="boardOpen">
+            <svg><use href="#cup" /></svg>
+          </button>
+          <button class="tool" aria-label="Pause" id="stop" hidden>
+            <svg><use href="#pause" /></svg>
+          </button>
+          <button class="tool" aria-label="Sound settings" id="volume">
+            <svg><use href="#vol" /></svg>
+          </button>
+          <button class="tool" aria-label="Full screen" id="full">
+            <svg><use href="#expand" /></svg>
+          </button>
+        </nav>
+      </header>
+      <section id="home">
+        <div class="copy">
+          <div class="kicker"><i></i> ARCADE &nbsp; / &nbsp; REACTION</div>
+          <h1><span>Trade</span><span>Window</span></h1>
+          <p>When the drone flashes <b>orange</b>,<br />fire back as fast as you can.</p>
+          <button class="cta" id="play">
+            <span
+              ><svg><use href="#arrow" /></svg> Play <kbd>SPACE</kbd></span
+            >
+          </button>
+        </div>
+        <footer>
+          <span class="tech"><i></i> 10 ROUNDS <em>/</em> <span id="mode">ARCADE COURSE</span></span
+          ><button id="info">How to play <span>i</span></button>
+        </footer>
+      </section>
+      <section id="hud" hidden>
+        <div class="top">
+          <div class="round eyebrow">ROUND <strong id="no"></strong> <span>/ 10</span></div>
+          <div class="track"></div>
+          <div class="total"><span class="eyebrow">SCORE</span> <strong id="points">0</strong></div>
+        </div>
+        <div class="match"><span id="opponents"></span><span id="location"></span></div>
+        <div class="prompt">
+          <div id="flag" class="eyebrow"></div>
+          <div id="cue" role="status"></div>
+          <div id="explain"></div>
+        </div>
+        <div class="bottom">
+          <span id="rank"></span><span id="control"><kbd>SPACE</kbd> / TAP</span>
+        </div>
+      </section>
+      <section id="end" hidden>
+        <div class="summary">
+          <div class="kicker"><i></i><span id="verdict"></span></div>
+          <h2 id="finalScore"></h2>
+          <p id="placing"></p>
+          <div class="stats">
+            <div>Hits<strong id="hits"></strong></div>
+            <div>Best reaction<strong id="fastest"></strong></div>
+            <div>Best streak<strong id="streak"></strong></div>
+          </div>
+          <button class="cta" id="again">
+            <span
+              ><svg><use href="#arrow" /></svg>Play again <kbd>SPACE</kbd></span
+            >
+          </button>
+          <button class="plain" id="menu">Title screen</button>
+        </div>
+        <div class="results">
+          <div class="reportHead">
+            <h3>Flight log</h3>
+            <span>Tap a round for details</span>
+          </div>
+          <div class="logGrid rowHead">
+            <span>#</span><span id="column">Sector</span><span>Window</span><span>You</span
+            ><span>Pts</span>
+          </div>
+          <div id="log"></div>
+        </div>
+      </section>
+    </main>
+    <dialog id="panel" aria-labelledby="modalName">
+      <div class="reportHead">
+        <h3 id="modalName">Paused</h3>
+        <button class="tool" id="exitPanel" aria-label="Close">
+          <svg><use href="#close" /></svg>
+        </button>
+      </div>
+      <div id="mix" hidden>
+        <label
+          >Music <output id="musicValue"></output
+          ><input type="range" id="music" min="0" max="100" step="1"
+        /></label>
+        <label
+          >Effects <output id="fxValue"></output
+          ><input type="range" id="fx" min="0" max="100" step="1"
+        /></label>
+        <button class="secondary" id="silence">Mute all</button>
+      </div>
+      <div id="about" hidden>
+        <div id="gridIntro" hidden>
+          <p>
+            Ten rounds, ten real VALORANT matches. When a teammate is eliminated, a <b>trade</b> is
+            an ally taking out the same opponent in return.
+          </p>
+          <p>
+            The time between those two events sets your window. It includes tactics and movement, so
+            it isn't a pro’s reaction time. The direction of attack comes from the same play.
+          </p>
+        </div>
+        <p id="arcadeIntro">
+          Fly ten fictional sectors. When the drone hits your wingmate, take it out before the
+          orange ring runs down. Each sector gives you less time.
+        </p>
+        <p>
+          Hit <b>Space</b> or tap anywhere on the field when the drone turns orange. Earn up to
+          1,000 points for the fraction of time left. Early or late shots score zero.
+        </p>
+        <small id="credit"
+          >Arcade uses original timing challenges. No match data is included.</small
+        >
+        <small
+          ><a
+            href="https://github.com/fortemate/trade-window"
+            target="_blank"
+            rel="noopener noreferrer"
+            >Source code · AGPL-3.0-only</a
+          ></small
+        >
+      </div>
+      <div id="records" hidden></div>
+      <div id="details" hidden></div>
+      <div id="breakText" hidden>
+        <p>
+          Wait for the orange flash. Press Space or tap to fire. The current round will restart.
+        </p>
+      </div>
+      <button id="resume" class="cta">
+        <span>Resume <kbd>SPACE</kbd></span>
+      </button>
+      <button class="plain" id="quit">End run</button>
+    </dialog>
+    <!-- ARCADE_SCRIPT -->
+  </body>
+</html>
