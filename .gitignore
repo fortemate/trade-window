@@ -42,3 +42,5 @@ test-results/
 .idea/
 .codex/
 .devpost-hackathon-state.json
+
+.cloudflare/

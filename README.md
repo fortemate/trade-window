@@ -1,6 +1,6 @@
 # Trade Window
 
-**One button. Ten rounds. Wait for orange.**
+**One button. Ten rounds. Wait for orange.** [Play Arcade](https://trade.fortemate.com/)
 
 A drone has just hit your wingmate. Press **Space**, tap or click to return fire before the ring runs out. Fire early and you miss. Each round gives you less time, but the flash comes at a different moment on every run.
 
@@ -46,7 +46,15 @@ npm run check
 python3 -B -m unittest discover -s tools -p 'test_*.py'
 ```
 
-The public build takes no options or private inputs. It uses only the course in [tools/arcade.mjs](tools/arcade.mjs) and named game assets. Publish only the resulting Arcade file with a link to the corresponding source. CI runs both test suites on invented fixtures and builds Arcade without fetching the starter.
+The public build takes no options or private inputs. It uses only the course in [tools/arcade.mjs](tools/arcade.mjs) and named game assets. CI checks the resulting file against the fictional course and runs the importer tests with invented fixtures.
+
+To run the mobile checks after building, use `npm ci --ignore-scripts`, `npx playwright install --only-shell chromium webkit` and `npm run test:mobile`. The tests use touch input on the standalone page.
+
+## Publishing
+
+[GitHub Actions](https://github.com/fortemate/trade-window/actions/workflows/ci.yml) tests pull requests. After a successful check on `main`, a separate job deploys just the tested `dist/index.html` to Cloudflare Workers Static Assets. It compares the live HTTPS response byte for byte with that file. A manual run on `main` repeats the same checks and deployment.
+
+The deployment uses the GitHub Actions secrets `CLOUDFLARE_ACCOUNT_ID` and `CLOUDFLARE_API_TOKEN`. The workflow never fetches the match data or runs the private server.
 
 ## Credits and license
 

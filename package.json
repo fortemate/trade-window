@@ -14,7 +14,7 @@
       "url": "https://github.com/rabestro"
     }
   ],
-  "homepage": "https://github.com/fortemate/trade-window#readme",
+  "homepage": "https://trade.fortemate.com/",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/fortemate/trade-window.git"
@@ -30,6 +30,12 @@
     "start": "node tools/serve.mjs",
     "play:grid": "node tools/serve.mjs --grid",
     "test": "node --test tests/*.test.mjs",
-    "check": "npm test && npm run build"
-  }
+    "check": "npm test && npm run build && node tools/verify-arcade.mjs",
+    "test:mobile": "playwright test tests/mobile.spec.mjs --workers=1"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.66.0",
+    "cf": "1.1.0"
+  },
+  "type": "module"
 }
